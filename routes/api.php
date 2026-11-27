@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentWebhookController;
 
 use App\Http\Middleware\RoleMiddleware;
 
@@ -41,3 +42,9 @@ Route::middleware([
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/order-create', [OrderController::class, 'create']);
 });
+
+
+Route::post('/webhooks/payment', [
+    PaymentWebhookController::class,
+    'handle'
+]);
