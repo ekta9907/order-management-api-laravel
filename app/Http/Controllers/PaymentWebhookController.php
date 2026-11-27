@@ -11,17 +11,7 @@ class PaymentWebhookController extends Controller
     public function handle(Request $request)
     {
         // 1. Get webhook secret from config
-        $secret = config('services.payment.webhook_secret'); 
-       dd([
-    'payload' => $request->getContent(),
-    'secret_length' => strlen(config('services.payment.webhook_secret')),
-    'expected' => hash_hmac(
-        'sha256',
-        $request->getContent(),
-        config('services.payment.webhook_secret')
-    ),
-    'received' => $request->header('X-Signature'),
-]);
+        $secret = config('services.payment.webhook_secret');
 
         if (!$secret) {
             return response()->json([
