@@ -8,7 +8,7 @@ use App\Http\Controllers\PaymentWebhookController;
 
 use App\Http\Middleware\RoleMiddleware;
 
-
+use App\Http\Controllers\ReportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,6 +32,12 @@ Route::middleware([
         Route::put('/products/{id}', [ProductController::class, 'update']);
         Route::patch('/products/{id}', [ProductController::class, 'update']);
         Route::delete('/products/{id}', [ProductController::class, 'destroy']);
+
+        Route::get('/reports/top-selling-products', [
+        ReportController::class,
+        'topSellingProducts'
+    ]);
+
 
     });
 
