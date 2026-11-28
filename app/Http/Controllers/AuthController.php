@@ -6,29 +6,18 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use App\Models\User;
-
+use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\LoginRequest;
 
 class AuthController extends Controller
 {
             
 
- public function register(Request $request)
+ public function register(RegisterRequest $request)
     {
 
-        // 1. Validate input request
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Validation failed',
-                'errors' => $validator->errors(),
-            ], 422);
-        }
 
+        //1. validate first with RegisterRequest
 
         // 2. Create user
         $user = User::create([
@@ -61,21 +50,9 @@ class AuthController extends Controller
 
 
 
-public function login(Request $request)
+public function login(LoginRequest $request)
 {
-    // 1. Validate request
-    $validator = Validator::make($request->all(), [
-        'email' => 'required|email',
-        'password' => 'required|string',
-    ]);
-
-    if ($validator->fails()) {
-        return response()->json([
-            'status' => false,
-            'message' => 'Validation failed',
-            'errors' => $validator->errors(),
-        ], 422);
-    }
+    // 1. Validate request with LoginRequest
 
     // 2. serach user by email
     $user = User::where('email', $request->email)->first();
