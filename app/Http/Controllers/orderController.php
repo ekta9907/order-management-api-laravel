@@ -6,17 +6,50 @@ use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Validator;
 
+
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use App\Jobs\SendOrderConfirmationEmail;
-
+use App\Services\OrderService;
+use App\Http\Requests\StoreOrderRequest;
 
 class orderController extends Controller
 {
-       public function create(Request $request)
+      public function create(
+        StoreOrderRequest $request,
+        OrderService $orderService
+    ) {
+        try {
+
+            // Call OrderService
+            $order = $orderService->createOrder(
+                $request->user(),
+                $request->validated()['items']
+            );
+
+            // Dispatch confirmation email
+            SendOrderConfirmationEmail::dispatch($order->id);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Order created successfully',
+                'data' => $order
+            ], 201);
+
+        } catch (ValidationException $e) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Order validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        }
+    }
+
+     public function createOld(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'items' => 'required|array|min:1',
