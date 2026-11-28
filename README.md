@@ -91,10 +91,10 @@ Roles:
 - Role-based access control
 - Admin product CRUD
 - Customer product listing with pagination and search
-- Order creation with stock validation
+- Order creation with stock validation with request
 - Database transactions and row locking
 - Queued order confirmation emails
-- HMAC-SHA256 payment webhook
+- HMAC-SHA256 payment webhook 
 - Idempotent payment processing
 - Admin top-selling product report
 - Automatic cancellation of old pending orders
